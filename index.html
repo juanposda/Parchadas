@@ -69,8 +69,15 @@
             </div>
 
             <!-- Mobile Menu Button -->
-            <button id="mobile-menu-btn" class="md:hidden text-neutral-300 hover:text-white">
-                <i data-lucide="menu" id="menu-icon" class="w-7 h-7"></i>
+            <button id="mobile-menu-btn" class="md:hidden text-neutral-300 hover:text-white relative w-7 h-7 flex items-center justify-center">
+                <!-- Ícono de menú (3 rayitas) -->
+                <span id="icon-menu" class="absolute inset-0 flex items-center justify-center transition-opacity duration-300">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </span>
+                <!-- Ícono de cerrar (X) -->
+                <span id="icon-close" class="absolute inset-0 flex items-center justify-center hidden transition-opacity duration-300">
+                    <i data-lucide="x" class="w-7 h-7"></i>
+                </span>
             </button>
         </div>
 
@@ -352,7 +359,8 @@
         // 3. Lógica del Menú Móvil
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-        const menuIcon = document.getElementById('menu-icon');
+        const iconMenu = document.getElementById('icon-menu');
+        const iconClose = document.getElementById('icon-close');
         let isMenuOpen = false;
 
         function toggleMenu() {
@@ -360,13 +368,14 @@
             if (isMenuOpen) {
                 mobileMenu.classList.remove('hidden');
                 mobileMenu.classList.add('flex');
-                menuIcon.setAttribute('data-lucide', 'x');
+                iconMenu.classList.add('hidden');
+                iconClose.classList.remove('hidden');
             } else {
                 mobileMenu.classList.add('hidden');
                 mobileMenu.classList.remove('flex');
-                menuIcon.setAttribute('data-lucide', 'menu');
+                iconMenu.classList.remove('hidden');
+                iconClose.classList.add('hidden');
             }
-            lucide.createIcons(); // Recargar el ícono para que cambie de hamburguesa a la 'X'
         }
 
         mobileMenuBtn.addEventListener('click', toggleMenu);
