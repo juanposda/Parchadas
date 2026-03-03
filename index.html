@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las Parchadas | El nivel del parche</title>
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración de Tailwind para mantener tu paleta de colores -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                        serif: ['ui-serif', 'Georgia', 'Cambria', 'Times New Roman', 'Times', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Estilos personalizados (para ocultar la barra de scroll en el carrusel horizontal) -->
+    <style>
+        /* Ocultar scrollbar para la sección de Experiencia */
+        #nosotros .overflow-x-auto::-webkit-scrollbar { 
+            display: none; 
+        }
+        #nosotros .overflow-x-auto {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        
+        /* Efecto de carga en imágenes */
+        .image-loading {
+            background-color: #262626; /* neutral-800 */
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-neutral-950 text-neutral-100 font-sans selection:bg-white selection:text-neutral-950">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-2">
+                <!-- Asegúrate de tener 'images.png' en la misma carpeta que este index.html -->
+                <img src="imagess.png" alt="Logo Las Parchadas" class="h-12 md:h-16 w-auto object-contain mix-blend-screen" onerror="this.onerror=null; this.src='https://placehold.co/200x80/000000/FFFFFF/png?text=Las+Parchadas'; this.classList.remove('mix-blend-screen');">
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#menu" class="text-sm font-medium hover:text-neutral-300 transition-colors">Nuestro Menú</a>
+                <a href="#nosotros" class="text-sm font-medium hover:text-neutral-300 transition-colors">La Experiencia</a>
+                <a href="#ubicacion" class="text-sm font-medium hover:text-neutral-300 transition-colors">Ubicación</a>
+                <a href="https://wa.me/573000000000?text=Hola%20Las%20Parchadas,%20quiero%20hacer%20un%20pedido!" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-neutral-200 text-neutral-950 font-bold py-2 px-6 rounded-full transition-all transform hover:scale-105 shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+                    Pedir Ahora
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-neutral-300 hover:text-white">
+                <i data-lucide="menu" id="menu-icon" class="w-7 h-7"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-neutral-900 border-b border-neutral-800 py-4 px-4 flex-col gap-4 shadow-xl">
+            <a href="#menu" class="mobile-link block py-2 text-lg font-medium border-b border-neutral-800">Nuestro Menú</a>
+            <a href="#nosotros" class="mobile-link block py-2 text-lg font-medium border-b border-neutral-800">La Experiencia</a>
+            <a href="#ubicacion" class="mobile-link block py-2 text-lg font-medium border-b border-neutral-800">Ubicación</a>
+            <a href="https://wa.me/573000000000?text=Hola%20Las%20Parchadas,%20quiero%20hacer%20un%20pedido!" class="mt-2 bg-white text-neutral-950 font-bold py-3 px-6 rounded-lg text-center transition-colors">
+                Hacer Pedido
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&q=80&w=2000" alt="Salchipapas premium de fondo" class="w-full h-full object-cover opacity-40 object-center">
+            <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/60 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-neutral-950 via-transparent to-transparent opacity-80"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-2xl">
+                <h1 class="text-5xl md:text-7xl font-black text-white leading-[1.1] mb-6 tracking-tight">
+                    ELEVAMOS EL <br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-neutral-400">NIVEL DEL PARCHE</span>
+                </h1>
+                <p class="text-lg md:text-xl text-neutral-400 mb-8 max-w-lg leading-relaxed">
+                    No es solo comida rápida. Son ingredientes premium, porciones generosas y un sabor diseñado para los que exigen lo mejor en cada bocado.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="https://wa.me/573000000000?text=Hola%20Las%20Parchadas,%20quiero%20hacer%20un%20pedido!" class="flex items-center justify-center gap-2 bg-white hover:bg-neutral-200 text-neutral-950 font-bold py-4 px-8 rounded-full transition-all transform hover:-translate-y-1 shadow-[0_10px_40px_-10px_rgba(255,255,255,0.3)] text-lg">
+                        Pedir a Domicilio <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#menu" class="flex items-center justify-center gap-2 bg-transparent border border-neutral-700 hover:border-white hover:text-white text-white font-bold py-4 px-8 rounded-full transition-all text-lg">
+                        Ver Menú
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About/Features Section - HORIZONTAL/SIDEBAR -->
+    <section id="nosotros" class="py-24 bg-neutral-900 border-y border-neutral-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-12 items-center lg:items-start">
+                
+                <!-- Sidebar / Texto fijo -->
+                <div class="lg:w-1/3 lg:sticky lg:top-32 text-left">
+                    <h2 class="text-4xl md:text-5xl font-black text-white mb-4 uppercase tracking-tight">La<br/>Experiencia</h2>
+                    <p class="text-neutral-400 text-lg mb-6">Descubre por qué nuestras parchadas son el nuevo estándar. Cada detalle está pensado para darte lo mejor.</p>
+                    <div class="hidden lg:flex items-center gap-2 text-neutral-500">
+                        <i data-lucide="chevron-right" class="w-5 h-5 animate-pulse"></i>
+                        <span class="text-sm font-medium uppercase tracking-widest">Desliza para ver más</span>
+                    </div>
+                </div>
+
+                <!-- Carrusel Horizontal de Características -->
+                <div class="lg:w-2/3 flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory w-full">
+                    
+                    <!-- Tarjeta 1 -->
+                    <div class="w-[280px] md:w-[320px] shrink-0 bg-neutral-950 p-8 rounded-2xl border border-neutral-800 snap-center">
+                        <div class="w-12 h-12 bg-neutral-900 rounded-xl flex items-center justify-center mb-4 border border-neutral-700 shadow-inner">
+                            <span class="text-xl">🥩</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-white">Carnes Premium</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed">Seleccionamos los mejores cortes y embutidos para garantizar un sabor intenso y una textura perfecta en cada caja.</p>
+                    </div>
+                    
+                    <!-- Tarjeta 2 -->
+                    <div class="w-[280px] md:w-[320px] shrink-0 bg-neutral-950 p-8 rounded-2xl border border-neutral-800 snap-center">
+                        <div class="w-12 h-12 bg-neutral-900 rounded-xl flex items-center justify-center mb-4 border border-neutral-700 shadow-inner">
+                            <span class="text-xl">🧀</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-white">Salsas Artesanales</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed">Nuestras salsas de la casa y el queso fundido son el toque secreto que hace que no puedas comer solo una.</p>
+                    </div>
+                    
+                    <!-- Tarjeta 3 -->
+                    <div class="w-[280px] md:w-[320px] shrink-0 bg-neutral-950 p-8 rounded-2xl border border-neutral-800 snap-center">
+                        <div class="w-12 h-12 bg-neutral-900 rounded-xl flex items-center justify-center mb-4 border border-neutral-700 shadow-inner">
+                            <span class="text-xl">🛵</span>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2 text-white">Llega Caliente</h3>
+                        <p class="text-neutral-400 text-sm leading-relaxed">Empaques diseñados para mantener la temperatura y la frescura desde nuestra cocina en Marinilla hasta tu puerta.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Highlights Section -->
+    <section id="menu" class="py-24 bg-neutral-950 relative">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-neutral-800 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black text-white mb-4">LOS FAVORITOS DEL <span class="text-neutral-400">PARCHE</span></h2>
+                <p class="text-neutral-400 max-w-2xl mx-auto text-lg">Descubre las combinaciones que están rompiendo esquemas. Porciones abundantes para calmar el hambre de verdad.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Item 1 -->
+                <div class="group bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-800 hover:border-white/30 transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,255,255,0.05)]">
+                    <div class="relative h-64 overflow-hidden bg-neutral-800">
+                        <img src="images1.jpg" alt="La Parchada" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 relative z-10" onload="this.parentElement.classList.remove('bg-neutral-800', 'animate-pulse')">
+                        <div class="absolute top-4 right-4 z-20 bg-white text-neutral-950 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                            Más Vendida
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white group-hover:text-neutral-300 transition-colors">La Parchada</h3>
+                            <span class="text-xl font-bold text-white">$25k</span>
+                        </div>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                            Nuestra joya de la corona. Cama de papas crujientes, pollo desmechado jugoso, tocineta ahumada, queso fundido, maicitos dulces y un toque de guacamole fresco.
+                        </p>
+                        <a href="https://wa.me/573000000000?text=Hola%20Las%20Parchadas,%20quiero%20hacer%20un%20pedido!" class="block w-full text-center bg-neutral-800 hover:bg-white text-white hover:text-neutral-950 font-semibold py-3 rounded-lg transition-colors">
+                            Agregar al Pedido
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="group bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-800 hover:border-white/30 transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,255,255,0.05)]">
+                    <div class="relative h-64 overflow-hidden bg-neutral-800">
+                        <img src="images2.jpg" alt="Chorineta" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 relative z-10" onload="this.parentElement.classList.remove('bg-neutral-800', 'animate-pulse')">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white group-hover:text-neutral-300 transition-colors">Chorineta</h3>
+                            <span class="text-xl font-bold text-white">$28k</span>
+                        </div>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                            Para los carnívoros. Papas rústicas, carne de res en trozos, chorizo premium, salchicha, doble queso mozzarella y nuestro baño de salsas de la casa.
+                        </p>
+                        <a href="https://wa.me/573000000000?text=Hola%20Las%20Parchadas,%20quiero%20hacer%20un%20pedido!" class="block w-full text-center bg-neutral-800 hover:bg-white text-white hover:text-neutral-950 font-semibold py-3 rounded-lg transition-colors">
+                            Agregar al Pedido
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="group bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-800 hover:border-white/30 transition-all duration-300 hover:shadow-[0_0_30px_rgba(255,255,255,0.05)]">
+                    <div class="relative h-64 overflow-hidden bg-neutral-800">
+                        <img src="images3.jpg" alt="Chicharron Fries" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 relative z-10" onload="this.parentElement.classList.remove('bg-neutral-800', 'animate-pulse')">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white group-hover:text-neutral-300 transition-colors">Chicharron Fries</h3>
+                            <span class="text-xl font-bold text-white">$18k</span>
+                        </div>
+                        <p class="text-neutral-400 text-sm leading-relaxed mb-6">
+                            La de siempre, pero mejor. Abundante papa a la francesa, salchicha americana de alta calidad, queso costeño rallado y ripio de papa para extra crujencia.
+                        </p>
+                        <a href="https://wa.me/573000000000?text=Hola%20Las%20Parchadas,%20quiero%20hacer%20un%20pedido!" class="block w-full text-center bg-neutral-800 hover:bg-white text-white hover:text-neutral-950 font-semibold py-3 rounded-lg transition-colors">
+                            Agregar al Pedido
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="mt-16 text-center">
+                <a href="https://wa.me/573000000000?text=Hola%20Las%20Parchadas,%20quiero%20ver%20el%20menú!" class="inline-flex items-center gap-2 text-white hover:text-neutral-300 font-bold text-lg transition-colors border-b-2 border-white hover:border-neutral-300 pb-1">
+                    Ver el menú completo en WhatsApp <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Banner -->
+    <section class="relative py-20 bg-neutral-200 overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')] opacity-5 mix-blend-multiply"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-black text-neutral-950 mb-6 uppercase tracking-tight">¿El antojo no da espera?</h2>
+            <p class="text-xl text-neutral-800 font-medium mb-8">Escríbenos ahora y en minutos tendrás la mejor salchipapa de Marinilla en tus manos.</p>
+            <a href="https://wa.me/573000000000?text=Hola%20Las%20Parchadas,%20quiero%20hacer%20un%20pedido!" class="inline-block bg-neutral-950 hover:bg-neutral-800 text-white font-bold py-4 px-10 rounded-full text-xl transition-all shadow-xl transform hover:-translate-y-1">
+                Pide por WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer / Location -->
+    <footer id="ubicacion" class="bg-neutral-950 pt-20 pb-10 border-t border-neutral-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+                
+                <!-- Brand -->
+                <div>
+                    <span class="font-serif text-3xl font-bold tracking-tighter text-white mb-6 block">
+                        Las <span class="text-white italic" style="font-family: 'Brush Script MT', cursive;">Parchadas</span>
+                    </span>
+                    <p class="text-neutral-400 mb-6 leading-relaxed">
+                        Redefiniendo la comida rápida en el Oriente Antioqueño. Calidad premium, sabor callejero.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-900 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-6 uppercase tracking-wider">Contacto</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-neutral-400">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-neutral-300 shrink-0 mt-0.5"></i>
+                            <span>
+                                <strong>Marinilla, Antioquia</strong><br/>
+                                (Solo Domicilios / Dirección)
+                            </span>
+                        </li>
+                        <li class="flex items-center gap-3 text-neutral-400">
+                            <i data-lucide="phone" class="w-5 h-5 text-neutral-300 shrink-0"></i>
+                            <span>+57 300 000 0000</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Hours -->
+                <div>
+                    <h4 class="text-lg font-bold text-white mb-6 uppercase tracking-wider">Horarios</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-neutral-400">
+                            <i data-lucide="clock" class="w-5 h-5 text-neutral-300 shrink-0 mt-0.5"></i>
+                            <div class="flex flex-col w-full">
+                                <span class="flex justify-between w-full min-w-[150px]">
+                                    <span>Jueves - Dom:</span>
+                                    <span class="text-white">5:00 PM - 11:30 PM</span>
+                                </span>
+                                <span class="flex justify-between w-full mt-2">
+                                    <span>Festivos:</span>
+                                    <span class="text-white">Abierto</span>
+                                </span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+            
+            <div class="pt-8 border-t border-neutral-900 text-center flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-neutral-500 text-sm">
+                    © 2024 Las Parchadas. Todos los derechos reservados.
+                </p>
+                <p class="text-neutral-600 text-sm">
+                    Marinilla, Colombia
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica de la página (Vanilla JS) -->
+    <script>
+        // 1. Inicializar íconos de Lucide
+        lucide.createIcons();
+
+        // 2. Lógica del Navbar al hacer Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                // Estado "Scrolled"
+                navbar.classList.add('bg-neutral-950/90', 'backdrop-blur-md', 'border-b', 'border-neutral-800', 'py-3');
+                navbar.classList.remove('bg-transparent', 'py-5');
+            } else {
+                // Estado "Top"
+                navbar.classList.remove('bg-neutral-950/90', 'backdrop-blur-md', 'border-b', 'border-neutral-800', 'py-3');
+                navbar.classList.add('bg-transparent', 'py-5');
+            }
+        });
+
+        // 3. Lógica del Menú Móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('flex');
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons(); // Recargar el ícono para que cambie de hamburguesa a la 'X'
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+
+        // Cerrar el menú móvil cuando se hace clic en un enlace
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (isMenuOpen) toggleMenu();
+            });
+        });
+    </script>
+</body>
+</html>
